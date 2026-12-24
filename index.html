@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MD-102 Study Guide</title>
+<meta name="description" content="Study guide and practice test for Microsoft exam MD-102: Manage and secure Microsoft 365 endpoints by using Intune.">
+<meta name="theme-color" content="#0B2350">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MD-102">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F4F2EC; --surface:#FFFFFF; --surface2:#EEF3FB; --ink:#12161F; --muted:#4A4F5C; --line:#DAD6CB;
+  --navy:#0B2350; --blue:#174A9C; --blue2:#2F6CC9; --sky:#8DB3EA; --pale:#CFDDF3;
+  --ok:#1D6B3A; --okbg:#E1F2E6; --bad:#A3261B; --badbg:#FBE4E1; --warn:#8A3412; --warnbg:#FBE3D4;
+  --d1:#0B2350; --d2:#174A9C; --d3:#2F6CC9; --d4:#5B8FE0; --d5:#8DB3EA;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E1117; --surface:#171B24; --surface2:#1C2433; --ink:#EDEEF2; --muted:#A7ADBA; --line:#2B3140;
+    --navy:#0B2350; --blue:#8DB3EA; --blue2:#8DB3EA; --pale:#25344F;
+    --ok:#7FD69A; --okbg:#16301F; --bad:#FF9A8F; --badbg:#3A1C19; --warn:#F2A27A; --warnbg:#3A2418;
+    --d1:#4C7BD0; --d2:#6B95DE; --d3:#8DB3EA; --d4:#B0CBF0; --d5:#D3E2F7;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{font-size:.9em;background:var(--surface2);padding:1px 5px;border-radius:4px;word-break:break-word}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+.top .row{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.badge{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;letter-spacing:.1em;background:#fff;color:#0B2350;padding:3px 8px;border-radius:4px}
+.top h1{margin:0;font-size:17px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+h2{font-size:24px;margin:0 0 12px;line-height:1.2}
+h3{font-size:18px;margin:0 0 8px}
+p{line-height:1.55}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.lede{color:var(--muted);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 12px}
+.legend{display:flex;flex-direction:column;gap:8px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:15px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.legend .pct{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px 16px;font-weight:600;font-size:16px;text-align:center;min-height:48px}
+.btn.primary{background:var(--blue);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{background:#2F6CC9}}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn + .btn{margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:16px;text-align:left;min-height:48px;width:100%}
+.mode b{display:block;font-size:16px;margin-bottom:4px}
+.mode span{font-size:14px;color:var(--muted);line-height:1.4}
+.mode + .mode{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:#2F6CC9;border-color:#2F6CC9}}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:0 0 8px;line-height:1.5}
+.trap{background:var(--warnbg);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.5}
+.trap .k{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--warn);display:block;margin-bottom:4px}
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+details.acc>summary{list-style:none;padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;color:var(--blue)}
+details.acc>summary .t{font-weight:600;font-size:16px;flex:1}
+details.acc>summary .w{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+details.acc>summary::after{content:"+";font-size:22px;color:var(--muted);margin-left:4px}
+details.acc[open]>summary::after{content:"−"}
+details.acc .body{padding:0 18px 18px}
+.sub{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px}
+.cmp{display:flex;flex-direction:column;gap:10px}
+.cmp div{border-top:1px solid var(--line);padding-top:10px}
+.cmp b{display:block;margin-bottom:2px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nums div{background:var(--navy);color:#F4F2EC;border-radius:10px;padding:12px}
+.nums b{display:block;font-size:20px}
+.nums span{font-size:13px;line-height:1.35;display:block;margin-top:2px}
+pre{margin:0;background:#12161F;color:#CFDDF3;border-radius:10px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+/* Quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.qhead .grow{flex:1}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--blue2)}
+.dtag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.04em;background:var(--surface2);color:var(--blue);padding:4px 8px;border-radius:4px;margin-bottom:10px}
+.qtext{font-size:18px;line-height:1.5;font-weight:500;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px;font-size:16px;line-height:1.45;min-height:52px}
+.opt .l{font-family:"IBM Plex Mono",monospace;font-weight:600;flex:none;width:22px}
+.opt span:last-child,.qtext,.verdict,.rev,.why li{min-width:0;overflow-wrap:anywhere}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.6}
+.verdict{border-radius:12px;padding:16px;margin-top:16px}
+.verdict.ok{background:var(--okbg)}
+.verdict.no{background:var(--badbg)}
+.verdict h3{margin:0 0 6px;font-size:17px}
+.verdict.ok h3{color:var(--ok)}
+.verdict.no h3{color:var(--bad)}
+.verdict p{margin:0 0 8px;font-size:15px}
+.verdict p:last-child{margin-bottom:0}
+.why{margin-top:10px}
+.why summary{cursor:pointer;font-weight:600;font-size:15px;padding:8px 0;min-height:40px}
+.why ul{margin:4px 0 0;padding-left:18px}
+.why li{font-size:14.5px;line-height:1.5;margin-bottom:8px}
+.navrow{display:flex;gap:10px;margin-top:18px}
+.navrow .btn{margin:0}
+.flag{background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;min-height:36px}
+.flag[aria-pressed="true"]{border-color:var(--warn);color:var(--warn)}
+.score{text-align:center;padding:24px 18px}
+.score .big{font-size:56px;font-weight:700;line-height:1}
+.score .pass{font-weight:600;margin-top:8px}
+.drow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.drow .n{flex:1}
+.drow .meter{flex:none;width:38%;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.drow .meter i{display:block;height:100%}
+.drow .v{width:52px;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev:first-child{border-top:0}
+.rev .mark{font-weight:700;margin-right:6px}
+.hist{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.hist:first-child{border-top:0}
+.empty{color:var(--muted);font-size:15px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{background:transparent;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--muted);padding:6px 0;min-height:52px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current="page"]{color:var(--blue)}
+.small{font-size:13px;color:var(--muted)}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header class="top"><div class="row"><span class="badge">MD-102</span><h1 id="title">Intune Endpoint Administrator</h1></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button data-tab="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7M8 11h7"/></svg>Study</button>
+  <button data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Practice</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+</nav>
+
+<script>
+"use strict";
+/* ---------- Exam outline (Microsoft Learn, skills measured as of Oct 27, 2026) ---------- */
+const DOMAINS = [
+  {id:1, name:"Prepare infrastructure for devices", short:"Infrastructure", w:"20–25%", mid:22.5},
+  {id:2, name:"Manage and maintain devices", short:"Manage devices", w:"25–30%", mid:27.5},
+  {id:3, name:"Protect devices", short:"Protect", w:"15–20%", mid:17.5},
+  {id:4, name:"Manage and secure applications", short:"Apps", w:"15–20%", mid:17.5},
+  {id:5, name:"Optimize endpoint operations", short:"Optimize", w:"10–15%", mid:12.5}
+];
+const FULL_MIX = {1:11, 2:14, 3:9, 4:9, 5:7}; // 50 questions, weighted like the exam
+
+/* ---------- Study guide content ---------- */
+const STUDY = {
+1:{skills:[
+  ["Add devices to Microsoft Entra ID",["Choose a join type: registered, Entra joined, or hybrid joined","Plan device groups, including dynamic membership rules"]],
+  ["Enroll devices to Intune",["Automatic enrollment for Windows (MDM user scope)","Personal enrollment for macOS, iOS and iPadOS","Corporate Apple enrollment through Apple Business Manager","Android Enterprise profiles, Samsung Knox Mobile Enrollment and Google zero-touch","Enrollment restrictions and troubleshooting failures"]],
+  ["Identity and compliance",["Built-in and custom roles, role assignments and scope tags","Multi-admin approval","Compliance policies plus Conditional Access that requires a compliant device","Windows Hello for Business, Windows LAPS, local group membership"]]],
+ know:[
+  "<b>Automatic enrollment:</b> Entra ID › Mobility (MDM and WIP) › Microsoft Intune, set MDM user scope to All or Some. Requires Entra ID P1.",
+  "<b>Autopilot dynamic group:</b> <code>(device.devicePhysicalIds -any (_ -eq \"[ZTDID]\"))</code>. Target a group tag with <code>[OrderID]:tag</code>.",
+  "<b>Intune RBAC:</b> the role is <i>what</i> an admin can do, scope groups are <i>which</i> users and devices, scope tags are <i>which objects</i> they see.",
+  "<b>Noncompliance actions:</b> mark noncompliant, email the user, push notification, remote lock, retire. Each can have a grace period.",
+  "<b>Windows LAPS:</b> turn it on in Entra ID device settings, then create a LAPS policy under Endpoint security › Account protection.",
+  "<b>Apple:</b> every Apple device needs the MDM push (APNs) certificate. Corporate devices also need the Apple Business Manager enrollment token. Both renew yearly."],
+ trap:"Compliance policies only <b>report</b> state. A Conditional Access policy that requires a compliant device is what actually blocks access."},
+2:{skills:[
+  ["Deploy and upgrade Windows (cloud)",["Autopilot deployment profiles vs device preparation policies","User-driven, pre-provisioning and self-deploying modes","Device name templates and the Enrollment Status Page","Windows 11 upgrades, Windows 365 Cloud PCs, Windows Backup"]],
+  ["Device configuration profiles",["Windows (ADMX import, Group Policy analytics), Android, iOS/iPadOS, macOS","Specialty devices: Teams Rooms, HoloLens 2, Zebra","Assignment filters and enrollment time grouping"]],
+  ["Intune Suite add-ons",["Endpoint Privilege Management","Enterprise App Catalog, Remote Help","Cloud PKI, Microsoft Tunnel for MAM, Advanced Analytics"]],
+  ["Remote actions",["Sync, restart, retire, wipe, bulk actions","Rotate BitLocker keys and local admin passwords","Device query with KQL, collect diagnostics"]]],
+ know:[
+  "<b>Hardware hash:</b> <code>Install-Script Get-WindowsAutopilotInfo</code> then <code>Get-WindowsAutopilotInfo -Online</code>, or have the OEM or reseller register devices.",
+  "<b>Device name template:</b> 15 characters max, supports <code>%SERIAL%</code> and <code>%RAND:x%</code>. Hybrid join uses a Domain Join profile instead.",
+  "<b>Hybrid Autopilot</b> needs the Intune Connector for Active Directory.",
+  "<b>Enrollment Status Page</b> can block desktop use until required apps and policies install.",
+  "<b>Autopilot Reset</b> removes personal files, apps and settings but keeps the Entra join and Intune enrollment.",
+  "<b>Assignment filters</b> include or exclude devices by property (model, OS version, ownership) at check-in, without building new groups.",
+  "<b>Endpoint Privilege Management:</b> an elevation settings policy plus elevation rules (automatic, user-confirmed or support-approved)."],
+ trap:"Two configuration profiles setting the same value differently show as <b>Conflict</b>, and you must resolve it. In compliance policies the most restrictive setting wins."},
+3:{skills:[
+  ["Endpoint security",["Antivirus, firewall and attack surface reduction policies","Disk encryption: BitLocker, recovery keys, self-service recovery","Security baselines","Defender for Endpoint integration, EDR and onboarding","App Control for Business"]],
+  ["Device updates",["Update rings, feature updates and quality updates","Windows Autopatch and Hotpatch","Apple updates through the Settings Catalog, Android FOTA","Delivery Optimization and update reporting"]]],
+ know:[
+  "<b>Defender for Endpoint:</b> connect it in both the Defender portal and Intune. Compliance can then require a machine risk score at or under a set level.",
+  "<b>ASR rule modes:</b> Off, Audit, Warn, Block. Start in Audit to measure impact.",
+  "<b>Silent BitLocker</b> needs a TPM and an Entra-joined device. Recovery keys escrow to Entra ID, and users can get their key from the Company Portal website.",
+  "<b>Update rings:</b> defer quality updates up to 30 days and feature updates up to 365. Pause for up to 35 days.",
+  "<b>Hotpatch</b> needs Windows 11 Enterprise 24H2 or later with virtualization-based security on.",
+  "<b>Delivery Optimization modes:</b> HTTP only, LAN, Group, Internet, Simple, Bypass."],
+ trap:"“Get one security fix on every device now” is an <b>expedited quality update</b>, not a change to the update ring’s deferral."},
+4:{skills:[
+  ["Deploy and update apps",["Win32, line-of-business and Microsoft Store apps","Microsoft 365 Apps through Intune, ODT or the M365 Apps admin center","Apple Business Manager apps and Managed Google Play","Quiet Time policies and install troubleshooting"]],
+  ["App protection and configuration",["App protection policies for managed and BYOD devices","Conditional Access that requires app protection","App configuration for managed apps and managed devices"]]],
+ know:[
+  "<b>Package Win32:</b> <code>IntuneWinAppUtil.exe -c &lt;source&gt; -s &lt;setup&gt; -o &lt;output&gt;</code>. Detection: MSI product code, file, registry or script.",
+  "<b>Default return codes:</b> 0 and 1707 success, 3010 soft reboot, 1641 hard reboot, 1618 retry.",
+  "<b>Assignment types:</b> Required, Available for enrolled devices (user groups only), Uninstall.",
+  "<b>Microsoft 365 Apps:</b> the built-in app type in Intune, or ODT with <code>setup.exe /configure config.xml</code>. Build the XML at config.office.com.",
+  "<b>App protection</b> works with or without enrollment. Pair it with the Conditional Access grant “Require app protection policy.”"],
+ trap:"<b>Supersedence</b> replaces an older app. <b>Dependencies</b> install something first. The wording of the question tells you which one."},
+5:{skills:[
+  ["Automate management tasks",["PowerShell and Microsoft Graph","Security Copilot agents in Intune","Custom compliance with PowerShell"]],
+  ["Monitor and optimize health",["Reports, workbooks and data exports","Endpoint Analytics and Remediations","Reliability and user-experience scores","Service health, message center and alert rules"]]],
+ know:[
+  "<b>Remediations:</b> a detection script plus a remediation script. Detection exiting with code 1 runs the fix; 0 means healthy. Needs Windows Enterprise E3/E5.",
+  "<b>Custom compliance:</b> a PowerShell discovery script that outputs JSON, plus a JSON rules file.",
+  "<b>Endpoint Analytics:</b> startup performance, app reliability, resource performance and Work from anywhere scores.",
+  "<b>Graph:</b> <code>Connect-MgGraph -Scopes \"DeviceManagementManagedDevices.Read.All\"</code>, then <code>Get-MgDeviceManagementManagedDevice</code>.",
+  "<b>Service health</b> and the message center appear under Tenant administration › Tenant status in the Intune admin center."],
+ trap:"Graph calls fail without the right permission scope. Watch for “Read” vs “ReadWrite” in the scope a question shows."}
+};
+
+/* ---------- Question bank ----------
+   d: domain, q: question, o: options, a: index of correct option, e: why each option is right or wrong */
+const Q = [
+/* Domain 1 */
+{d:1,q:"A user wants to reach company email and files from a personally owned Windows 11 laptop. The device must stay personal and the user keeps their own local account. Which device identity should you use?",
+ o:["Microsoft Entra registered","Microsoft Entra joined","Microsoft Entra hybrid joined","Joined to on-premises AD only"],a:0,
+ e:["Correct. Registration is built for BYOD: the user adds a work account, and the device stays personally owned.","Entra join is for corporate devices; users sign in to Windows with their work account, which takes over a personal device.","Hybrid join requires the device to be joined to your on-premises AD, which you would never do to a personal laptop.","Domain join makes the device corporate-owned and needs line of sight to a domain controller."]},
+{d:1,q:"Windows devices should enroll in Intune automatically when users join them to Microsoft Entra ID. Where do you configure this?",
+ o:["Intune › Enrollment restrictions","Entra ID › Mobility (MDM and WIP) › Microsoft Intune, set the MDM user scope","A Windows Autopilot deployment profile","A device compliance policy"],a:1,
+ e:["Enrollment restrictions limit which devices may enroll; they don’t trigger automatic enrollment.","Correct. Setting the MDM user scope to All or Some turns on automatic enrollment for those users.","An Autopilot profile controls the out-of-box experience, but it relies on automatic enrollment already being turned on.","Compliance policies evaluate devices after they enroll."]},
+{d:1,q:"Which license is required for automatic MDM enrollment and Conditional Access?",
+ o:["Microsoft Entra ID Free","Microsoft Entra ID P1","Windows 11 Pro","Intune Suite"],a:1,
+ e:["The free tier doesn’t include automatic MDM enrollment or Conditional Access.","Correct. Entra ID P1 (included in bundles like Microsoft 365 E3 and EMS E3) unlocks both, plus dynamic groups.","The Windows edition doesn’t license Entra ID features.","Intune Suite adds premium tools like EPM and Remote Help; it doesn’t provide Conditional Access."]},
+{d:1,q:"Users can enroll only 5 devices each. A group of engineers needs to enroll up to 10. What should you change?",
+ o:["A device platform restriction","A device limit restriction assigned to the engineers’ group","A compliance policy","Make each engineer a device enrollment manager"],a:1,
+ e:["Platform restrictions control which OS types and versions can enroll, not how many devices.","Correct. Device limit restrictions default to 5 and can go up to 15. Assign a higher-priority restriction to that group.","Compliance policies don’t affect how many devices a user may enroll.","DEM accounts are for technicians enrolling shared devices in bulk, not for regular users."]},
+{d:1,q:"A technician must enroll 200 shared warehouse devices using one account. What should you use?",
+ o:["A device enrollment manager (DEM) account","Raise the device limit restriction to 200","An Intune administrator account","Have each device user self-enroll"],a:0,
+ e:["Correct. A DEM account can enroll up to 1,000 devices.","The device limit restriction tops out at 15 devices per user.","Admin roles control portal permissions; they don’t lift the enrollment limit.","Self-enrollment doesn’t fit shared devices that one technician sets up."]},
+{d:1,q:"Which dynamic membership rule creates a group of every device registered with Windows Autopilot?",
+ o:["(device.deviceOSType -eq \"Windows\")","(device.devicePhysicalIds -any (_ -eq \"[ZTDID]\"))","(device.isManaged -eq true)","(user.department -eq \"IT\")"],a:1,
+ e:["This catches every Windows device, not just Autopilot-registered ones.","Correct. Autopilot devices carry a ZTDID physical ID. Use [OrderID]:tag to target a specific group tag.","This includes every managed device, Autopilot or not.","This is a user rule; it can’t create a device group."]},
+{d:1,q:"You’re buying corporate iPhones that must be supervised and enroll with zero touch. What do you set up?",
+ o:["User enrollment through the Company Portal","Apple Business Manager with an automated device enrollment token and enrollment profile","Only the Apple MDM push certificate","An app protection policy"],a:1,
+ e:["User enrollment is for personal devices and doesn’t supervise them.","Correct. Automated device enrollment through Apple Business Manager supervises the device and enrolls it during setup.","The push certificate is required for all Apple management, but on its own it gives you neither zero touch nor supervision.","App protection protects data in apps; it doesn’t enroll devices."]},
+{d:1,q:"What must be in place before Intune can manage any iOS, iPadOS or macOS device?",
+ o:["An Apple MDM push (APNs) certificate","An Apple Business Manager token","A Managed Google Play link","A Windows Autopilot profile"],a:0,
+ e:["Correct. It’s required for all Apple management. Renew it every year with the same Apple ID.","Only needed for corporate automated enrollment, not for personal devices.","Managed Google Play is for Android.","Autopilot is Windows-only."]},
+{d:1,q:"Lobby Android tablets run one check-in app, with no user assigned to them. Which Android Enterprise scenario fits?",
+ o:["Personally-owned work profile","Corporate-owned work profile","Fully managed","Dedicated"],a:3,
+ e:["Work profiles on personal devices are for BYOD.","Corporate-owned work profile (COPE) is for company devices that allow personal use.","Fully managed is for a single user’s work-only device.","Correct. Dedicated devices (kiosk, single purpose) have no user assigned."]},
+{d:1,q:"Help desk staff in Chicago should manage only Chicago devices and see only Chicago policies. What do you combine?",
+ o:["A new tenant for Chicago","A role assignment scoped to a Chicago group, plus a Chicago scope tag on the objects","A Conditional Access policy for Chicago","A compliance policy for Chicago"],a:1,
+ e:["A separate tenant is unnecessary and splits management.","Correct. Scope groups limit which devices and users they manage. Scope tags limit which policies and apps they see.","Conditional Access controls sign-in to resources, not Intune admin permissions.","Compliance policies evaluate devices; they don’t limit admins."]},
+{d:1,q:"You want a second administrator to approve changes to PowerShell scripts before they deploy. What feature does this?",
+ o:["Privileged Identity Management","Multi-admin approval (access policies)","Scope tags","Audit logs"],a:1,
+ e:["PIM gives just-in-time role activation; it doesn’t gate individual Intune changes.","Correct. Multi-admin approval requires a second admin to approve protected changes such as scripts and app deployments.","Scope tags limit visibility; they don’t add approval.","Audit logs record changes after the fact."]},
+{d:1,q:"Devices are marked noncompliant but users still reach Exchange Online. What’s missing?",
+ o:["A shorter compliance status validity period","A Conditional Access policy that requires a compliant device","An enrollment restriction","A security baseline"],a:1,
+ e:["This changes how long a status stays valid, not whether access is blocked.","Correct. Compliance only reports state. Conditional Access enforces it.","Enrollment restrictions apply before enrollment, not to access.","Baselines configure settings; they don’t block access."]},
+{d:1,q:"Devices with no compliance policy assigned should be treated as noncompliant. Where is that set?",
+ o:["Each compliance policy’s actions","Compliance policy settings (tenant-wide): ‘Mark devices with no compliance policy assigned as Not compliant’","Conditional Access session controls","Device enrollment settings"],a:1,
+ e:["Per-policy actions apply only to devices that policy is assigned to.","Correct. It’s a tenant-wide compliance setting under Endpoint security › Device compliance.","Session controls manage the session after sign-in.","Enrollment settings don’t decide compliance status."]},
+{d:1,q:"You want Windows to rotate a unique local admin password on each Entra-joined device and back it up to Entra ID. What two things do you configure?",
+ o:["Turn on Microsoft Entra LAPS in Entra device settings, and create a LAPS policy under Endpoint security › Account protection","A device restriction profile and a compliance policy","Group Policy and the legacy LAPS MSI","A security baseline only"],a:0,
+ e:["Correct. Windows LAPS needs the tenant setting turned on, plus an Intune policy that sets backup and rotation.","Neither manages local admin passwords.","Legacy LAPS backs up to on-premises AD, not Entra ID, and Windows LAPS replaces it.","Baselines don’t back up passwords to Entra ID."]},
+{d:1,q:"The help desk group must be in the local Administrators group on every Entra-joined device. What’s the Intune way to do this?",
+ o:["A local user group membership policy under Endpoint security › Account protection","Make them Intune administrators","A Remediations script","An enrollment restriction"],a:0,
+ e:["Correct. This policy adds, removes or replaces members of local groups such as Administrators.","Intune roles grant portal permissions, not local rights on devices.","A script could work, but it isn’t the supported, built-in method the exam is looking for.","Enrollment restrictions don’t change local groups."]},
+{d:1,q:"Users should not be able to enroll personally owned Android devices. What do you configure?",
+ o:["A device platform restriction that blocks personally owned Android","A compliance policy","A device limit restriction set to 0","An app protection policy"],a:0,
+ e:["Correct. Platform restrictions can allow or block each platform, including personally owned devices.","Compliance applies after enrollment.","Device limits control how many devices, not ownership.","App protection guards data; it doesn’t block enrollment."]},
+
+/* Domain 2 */
+{d:2,q:"Lobby kiosks must deploy with Autopilot and no user signing in. Which mode?",
+ o:["User-driven","Pre-provisioning","Self-deploying","Autopilot Reset"],a:2,
+ e:["User-driven needs a user to sign in during setup.","Pre-provisioning stages apps in advance, but a user still finishes setup.","Correct. Self-deploying needs no sign-in. It requires TPM 2.0 and supports Entra join only.","Autopilot Reset refreshes an already deployed device; it isn’t a deployment mode."]},
+{d:2,q:"IT wants apps and policies installed before laptops ship so users finish setup quickly. Which mode?",
+ o:["Self-deploying","Pre-provisioning","User-driven only","Bulk enrollment with a provisioning package"],a:1,
+ e:["Self-deploying is for shared or kiosk devices with no user.","Correct. A technician runs the first phase so device content is staged, and the user completes setup later.","User-driven alone installs everything while the user waits.","Provisioning packages aren’t an Autopilot mode and don’t stage apps the same way."]},
+{d:2,q:"Which Autopilot device name template is valid for Entra-joined devices?",
+ o:["CHA-%RAND:5%","CHA-%USERNAME%","CHA-LAPTOP-%SERIAL%-2026","%COMPUTERNAME%"],a:0,
+ e:["Correct. Templates support %SERIAL% and %RAND:x% within a 15-character limit.","%USERNAME% isn’t a supported variable.","That name would exceed 15 characters.","%COMPUTERNAME% isn’t a supported variable."]},
+{d:2,q:"What must you install to deploy hybrid Entra-joined devices with Autopilot?",
+ o:["The Intune Connector for Active Directory","Microsoft Entra Connect only","Microsoft Tunnel","Configuration Manager"],a:0,
+ e:["Correct. The connector creates the computer object in on-premises AD. You also need a Domain Join profile.","Entra Connect syncs identities, but Autopilot still needs the connector to do the domain join.","Tunnel is a VPN gateway for mobile access.","Configuration Manager isn’t required for hybrid Autopilot."]},
+{d:2,q:"Users shouldn’t reach the desktop until required apps and policies finish installing during Autopilot. What do you configure?",
+ o:["An Enrollment Status Page that blocks device use until install completes","A compliance policy","An update ring","Windows Hello for Business"],a:0,
+ e:["Correct. The ESP shows progress and can block use until the tracked apps and profiles install.","Compliance evaluates the device after setup.","Update rings manage Windows updates.","Hello for Business is a sign-in method."]},
+{d:2,q:"A laptop is going to a new employee. Remove the old user’s files and apps but keep the device Entra-joined and enrolled in Intune. Which action?",
+ o:["Wipe","Retire","Autopilot Reset","Fresh Start"],a:2,
+ e:["Wipe returns the device to factory settings and removes its enrollment unless you choose to keep it.","Retire removes company data and unenrolls the device.","Correct. Autopilot Reset removes personal files, apps and settings while keeping the Entra join and Intune enrollment.","Fresh Start reinstalls Windows to remove preinstalled OEM apps. It’s for clearing bloatware, not handing a device to a new user."]},
+{d:2,q:"How do you capture the hardware hash of an existing Windows device and upload it straight to Intune?",
+ o:["Get-WindowsAutopilotInfo -Online","dsregcmd /status","mdmdiagnosticstool.exe","Get-MgDeviceManagementManagedDevice"],a:0,
+ e:["Correct. Install the script from the PowerShell Gallery and run it with -Online to upload the hash.","dsregcmd shows Entra join state.","This collects MDM diagnostic logs.","This Graph cmdlet lists devices already enrolled in Intune."]},
+{d:2,q:"You want to deploy Entra-joined Windows devices without registering hardware hashes first. What should you use?",
+ o:["Autopilot device preparation policies","Hybrid Autopilot","A provisioning package","Co-management"],a:0,
+ e:["Correct. Device preparation doesn’t need hashes imported first and puts devices in a set group during setup. It supports Entra join only.","Hybrid Autopilot still needs the device registered and needs the AD connector.","Provisioning packages are a different, manual method.","Co-management shares workloads with Configuration Manager; it isn’t a deployment method."]},
+{d:2,q:"Before moving to Intune, you want to know which of your existing GPO settings Intune supports. What tool?",
+ o:["Group Policy analytics","Endpoint Analytics","Security baselines","The Settings catalog"],a:0,
+ e:["Correct. Import a GPO backup XML and see which settings map to Intune, then migrate them.","Endpoint Analytics measures device performance.","Baselines are Microsoft’s recommended settings, not a GPO analysis.","The Settings catalog is where you build profiles, but it doesn’t analyze GPOs."]},
+{d:2,q:"You need to manage settings for a third-party Windows app that ships ADMX templates. What do you do?",
+ o:["Import the ADMX and ADML files into Intune, then build a profile from them","Use an app protection policy","Use an app configuration policy for managed apps","Ask the vendor for a security baseline"],a:0,
+ e:["Correct. Imported administrative templates let you set the app’s policies in a configuration profile.","App protection is for MAM data controls, mainly on mobile apps.","App configuration for managed apps targets mobile apps through the Intune SDK.","Baselines come from Microsoft for its own products."]},
+{d:2,q:"A profile assigned to All devices should apply only to Surface Laptop models, without creating a new group. What do you use?",
+ o:["An assignment filter","A dynamic device group","A scope tag","An exclusion group"],a:0,
+ e:["Correct. Filters include or exclude by device property, such as model, at check-in, without new groups.","This would work, but the question rules out creating a new group, and dynamic groups update more slowly.","Scope tags control what admins see, not where policies apply.","Exclusion groups need a group of their own."]},
+{d:2,q:"Standard users need admin rights to run one approved installer, without being local admins. Which feature?",
+ o:["Endpoint Privilege Management with an elevation rule","Windows LAPS","Add them to local Administrators","Remote Help"],a:0,
+ e:["Correct. EPM rules can elevate specific files automatically, with user confirmation, or with support approval.","LAPS manages the built-in admin password; it doesn’t give users targeted elevation.","That gives full admin rights, the opposite of least privilege.","Remote Help is remote screen sharing."]},
+{d:2,q:"The help desk needs to screen-share with users, with Entra sign-in, role-based permissions and session logs, all in Intune. Which tool?",
+ o:["Remote Help","Quick Assist","Remote Desktop Protocol","TeamViewer integration only"],a:0,
+ e:["Correct. Remote Help is the Intune Suite tool with RBAC, authentication and reporting.","Quick Assist is built into Windows but lacks Intune RBAC and reporting.","RDP isn’t managed through Intune roles and doesn’t give the user a shared session.","A partner integration isn’t the native Intune answer."]},
+{d:2,q:"You need to issue SCEP certificates to devices without running an on-premises CA or NDES server. What do you use?",
+ o:["Microsoft Cloud PKI","PKCS certificates with the Certificate Connector","Trusted certificate profile only","Microsoft Tunnel"],a:0,
+ e:["Correct. Cloud PKI hosts the root and issuing CAs in the cloud and issues certificates through SCEP profiles.","PKCS still needs an on-premises CA and connector.","A trusted certificate profile only deploys a root certificate; it doesn’t issue device certificates.","Tunnel is a VPN gateway."]},
+{d:2,q:"A device’s BitLocker recovery key was shown to an unauthorized person. What should you do in Intune?",
+ o:["Run the BitLocker key rotation remote action","Wipe the device","Retire the device","Run Sync"],a:0,
+ e:["Correct. Rotation creates a new key and escrows it to Entra ID.","Wiping is far more than needed.","Retire removes management; it doesn’t fix the key.","Sync only checks in the device."]},
+{d:2,q:"You need to see a device’s running processes and installed software right now, using KQL. Which feature?",
+ o:["Device query","Endpoint Analytics","An Intune Data Warehouse report","Collect diagnostics"],a:0,
+ e:["Correct. Device query (Advanced Analytics) runs real-time KQL queries against a single device.","Endpoint Analytics shows performance trends, not live queries.","The Data Warehouse holds historical data, not real-time state.","Collect diagnostics gathers logs to review later."]},
+{d:2,q:"An employee left the company. Their personal phone must lose company data but keep their family photos. Which action?",
+ o:["Retire","Wipe","Autopilot Reset","Delete"],a:0,
+ e:["Correct. Retire removes company apps, data and profiles and leaves personal content.","Wipe would erase the whole phone, including personal data.","Autopilot Reset is Windows-only.","Delete only removes the record from Intune; company data stays on the device."]},
+{d:2,q:"A corporate laptop was stolen. What should you do?",
+ o:["Wipe","Retire","Sync","Restart"],a:0,
+ e:["Correct. Wipe resets the device to factory settings so no data remains.","Retire leaves anything that isn’t company-managed and is meant for BYOD.","Sync only checks in.","Restart doesn’t protect any data."]},
+{d:2,q:"Windows 365 Cloud PCs must be hybrid Entra-joined and reach your on-premises network. What must the provisioning policy use?",
+ o:["An Azure network connection (ANC)","The Microsoft-hosted network","Microsoft Tunnel","A VPN profile"],a:0,
+ e:["Correct. Hybrid join needs an ANC to your own Azure virtual network with line of sight to AD.","The Microsoft-hosted network supports Entra join only.","Tunnel is for mobile devices.","VPN profiles configure endpoints; they don’t connect Cloud PCs."]},
+{d:2,q:"Two configuration profiles set the same setting to different values on one device. What happens?",
+ o:["The setting reports a Conflict, and you need to resolve it","The most restrictive value always wins","The newest profile wins","Both are applied in order"],a:0,
+ e:["Correct. Configuration profile conflicts show in reports, and you fix them by changing assignments or values.","‘Most restrictive wins’ is the rule for compliance policies, not configuration profiles.","Intune doesn’t resolve conflicts by profile age.","A single setting can only hold one value."]},
+{d:2,q:"You need the Intune management extension logs from a device to troubleshoot a script. What is the quickest remote option?",
+ o:["Collect diagnostics remote action","Wipe","Remote lock","Fresh Start"],a:0,
+ e:["Correct. Collect diagnostics gathers logs, including the management extension logs, so you can download them from Intune.","Wiping destroys the evidence.","Locking doesn’t collect anything.","Fresh Start reinstalls Windows."]},
+{d:2,q:"New Autopilot devices are getting their configuration slowly because dynamic groups take time to update. What helps?",
+ o:["Enrollment time grouping (device preparation)","Longer ESP timeouts","A bigger device limit","Scope tags"],a:0,
+ e:["Correct. With enrollment time grouping, devices join a set group during enrollment so policies apply right away.","Longer timeouts hide the delay; they don’t fix it.","Device limits are unrelated.","Scope tags affect admin visibility."]},
+
+/* Domain 3 */
+{d:3,q:"You want to test attack surface reduction rules without blocking anything yet. Which mode?",
+ o:["Audit","Block","Warn","Off"],a:0,
+ e:["Correct. Audit logs what would have been blocked so you can measure the impact.","Block enforces the rules right away.","Warn blocks but lets users bypass, which still affects them.","Off does nothing and logs nothing."]},
+{d:3,q:"Devices with a high Defender for Endpoint risk level must lose access to Microsoft 365. What do you need?",
+ o:["The Defender connector, a compliance policy requiring a machine risk score at or under a level, and Conditional Access requiring compliance","An antivirus policy only","A firewall policy","An ASR rule in Block mode"],a:0,
+ e:["Correct. The connector feeds risk into Intune, compliance evaluates it, and Conditional Access enforces it.","An antivirus policy configures Defender but doesn’t control access.","Firewall rules control network traffic, not sign-in.","ASR reduces exploit paths but doesn’t tie into access decisions."]},
+{d:3,q:"BitLocker should turn on silently on Entra-joined laptops with keys saved to Entra ID. What do you configure?",
+ o:["An endpoint security disk encryption (BitLocker) policy with silent encryption and key escrow to Entra ID","A compliance policy requiring BitLocker only","A security baseline for Microsoft Edge","Windows Hello for Business"],a:0,
+ e:["Correct. The policy turns on encryption without prompts and backs up recovery keys. The device needs a TPM.","Compliance checks for encryption but doesn’t turn it on.","The Edge baseline is about the browser.","Hello is a sign-in method."]},
+{d:3,q:"A user is at the BitLocker recovery screen and the help desk is closed. How can they get the key themselves?",
+ o:["Sign in to the Company Portal website (or My Account) from another device and view the recovery key","Run dsregcmd /status","Ask for an Autopilot Reset","There’s no self-service option"],a:0,
+ e:["Correct. With keys escrowed to Entra ID, users can see keys for their own devices.","dsregcmd needs the device to be running.","A reset would erase the device and doesn’t give the key.","Self-service recovery is supported."]},
+{d:3,q:"Only approved applications should be allowed to run on Windows devices. Which policy?",
+ o:["App Control for Business","Attack surface reduction","Microsoft Defender Antivirus","Windows Firewall"],a:0,
+ e:["Correct. App Control for Business (formerly WDAC) allowlists apps, and the management extension can be set as a managed installer.","ASR blocks risky behaviors, not every unapproved app.","Antivirus detects malware but doesn’t allowlist.","The firewall controls network traffic."]},
+{d:3,q:"What’s the fastest way to apply Microsoft’s recommended security settings to Windows devices?",
+ o:["Deploy the Windows security baseline","Build each setting by hand in the Settings catalog","Use Group Policy analytics","Deploy a compliance policy"],a:0,
+ e:["Correct. Baselines are preconfigured groups of Microsoft-recommended settings that you can adjust.","This works, but it’s slow and easy to get wrong.","GP analytics analyzes your existing GPOs.","Compliance reports state; it doesn’t configure settings."]},
+{d:3,q:"Update rings defer quality updates 7 days. A zero-day fix must reach all devices now. What do you do?",
+ o:["Create an expedited quality update policy","Set the ring’s deferral to 0 for everyone permanently","Pause the update ring","Create a feature update policy"],a:0,
+ e:["Correct. Expediting pushes a specific security update right away, regardless of ring deferrals.","This changes the long-term plan instead of handling the one fix.","Pausing stops updates, the opposite of what you need.","Feature update policies control Windows versions."]},
+{d:3,q:"Devices must stay on Windows 11 23H2 while 24H2 is tested. What should you use?",
+ o:["A feature update policy that targets 23H2","Pause the update ring for 365 days","An expedited quality update","Delivery Optimization"],a:0,
+ e:["Correct. Feature update policies keep devices on the version you choose.","You can pause for 35 days at most, and pausing also stops security updates.","Expediting is for single quality updates.","Delivery Optimization controls how updates download, not which version installs."]},
+{d:3,q:"What is the maximum deferral for quality updates in a Windows update ring?",
+ o:["30 days","7 days","35 days","365 days"],a:0,
+ e:["Correct. Quality updates can be deferred 0–30 days.","Seven days is common, but not the maximum.","35 days is the maximum pause, not deferral.","365 days is the maximum deferral for feature updates."]},
+{d:3,q:"Branch offices have slow WAN links. Devices in one office should share update content with each other. What do you configure?",
+ o:["Delivery Optimization (LAN or Group download mode)","A feature update policy","Windows Autopatch","BranchCache through an app protection policy"],a:0,
+ e:["Correct. Peer-to-peer caching cuts repeated downloads over the WAN.","Feature update policies choose versions, not delivery.","Autopatch handles rollout; it doesn’t set up peer caching.","App protection has nothing to do with updates."]},
+{d:3,q:"Security updates must install without restarts on Windows 11 Enterprise 24H2 devices. What do you use?",
+ o:["Hotpatch updates through Windows Autopatch","Turn off restarts in the update ring","Expedited quality updates","Feature updates"],a:0,
+ e:["Correct. Hotpatch applies most monthly security fixes without a restart. It needs VBS turned on.","Restarts can be put off, but updates still need one to finish.","Expedited updates still restart.","Feature updates always restart."]},
+{d:3,q:"How should you enforce iOS and macOS software updates in Intune today?",
+ o:["Software update policies in the Settings Catalog (declarative device management)","Windows update rings","Samsung E-FOTA","An app configuration policy"],a:0,
+ e:["Correct. Apple update enforcement is configured in the Settings Catalog.","Update rings are Windows-only.","E-FOTA is for Samsung Android firmware.","App configuration sets app settings."]},
+{d:3,q:"Corporate Samsung devices need controlled firmware updates. What do you use?",
+ o:["Firmware-over-the-air (FOTA) through Samsung Knox E-FOTA","Windows Autopatch","A Settings Catalog Apple update policy","Delivery Optimization"],a:0,
+ e:["Correct. Intune connects with Samsung E-FOTA (and Zebra LifeGuard) to manage Android firmware.","Autopatch is for Windows.","That’s for Apple devices.","Delivery Optimization is a Windows feature."]},
+{d:3,q:"How do Windows devices onboard to Defender for Endpoint through Intune once the connector is on?",
+ o:["Deploy an endpoint detection and response (EDR) policy that uses the onboarding package from the connector","Install the antivirus app from the Store","Turn on a firewall policy","Assign a security baseline only"],a:0,
+ e:["Correct. With the connector on, the EDR policy can use the onboarding package automatically.","Defender Antivirus is built in. Onboarding to MDE is a separate step.","The firewall doesn’t onboard devices to MDE.","The baseline sets Defender settings but doesn’t do the EDR onboarding."]},
+
+/* Domain 4 */
+{d:4,q:"How do you prepare an EXE installer to deploy as a Win32 app?",
+ o:["Wrap it with IntuneWinAppUtil.exe into a .intunewin file","Upload the EXE as a line-of-business app","Convert it to MSIX in the Store","Zip it and deploy with a script"],a:0,
+ e:["Correct. The Win32 Content Prep Tool packages the source folder and setup file.","LOB uploads accept formats like MSI, MSIX and APPX, not raw EXEs.","Converting to MSIX is a separate process and isn’t needed.","Scripts aren’t the supported way to deploy and track apps."]},
+{d:4,q:"A Win32 app shows Failed in Intune, but it’s installed on the device. What’s the likely cause?",
+ o:["The detection rule is wrong","The device limit was reached","The app protection policy is blocking it","The update ring is paused"],a:0,
+ e:["Correct. Intune decides success from the detection rule. A wrong path, version or product code reports failure.","Device limits affect enrollment.","App protection doesn’t affect Win32 installs.","Update rings don’t affect app installs."]},
+{d:4,q:"A Win32 installer returns exit code 3010. How does Intune treat it by default?",
+ o:["Soft reboot: success, restart needed","Failure","Hard reboot","Retry"],a:0,
+ e:["Correct. 3010 means the install succeeded and is waiting for a restart.","Failure codes are anything not in the success list.","1641 is the hard reboot code.","1618 is retry (another install in progress)."]},
+{d:4,q:"Version 2 of an app should replace version 1 on every device. What do you configure?",
+ o:["Supersedence","Dependencies","A requirement rule","Uninstall assignment only"],a:0,
+ e:["Correct. Supersedence updates or replaces the older app.","Dependencies install another app first.","Requirement rules decide whether a device qualifies.","Uninstalling alone leaves no new version behind."]},
+{d:4,q:"Users should be able to choose to install an app from the Company Portal. How do you assign it?",
+ o:["Available for enrolled devices, assigned to a user group","Required, assigned to a device group","Available, assigned to a device group","Uninstall"],a:0,
+ e:["Correct. ‘Available’ shows the app in the Company Portal and is assigned to users.","Required installs it whether users want it or not.","Available assignments target user groups, not device groups.","Uninstall removes the app."]},
+{d:4,q:"Contractors use personal iPhones for Outlook. Company data must be protected without enrolling the phones. What do you configure?",
+ o:["An app protection policy, plus Conditional Access requiring an app protection policy","A device compliance policy","An iOS device restriction profile","Automated device enrollment"],a:0,
+ e:["Correct. App protection works without enrollment, and Conditional Access makes users use protected apps.","Compliance needs enrollment.","Device profiles need enrollment.","That’s for corporate-owned iPhones."]},
+{d:4,q:"Users shouldn’t be able to paste company email content into personal apps on their phones. Which setting?",
+ o:["App protection: restrict cut, copy and paste to policy-managed apps","A device restriction profile that blocks the clipboard","Conditional Access session controls","An app configuration policy"],a:0,
+ e:["Correct. Data transfer settings in app protection control copy, paste and sharing between apps.","This needs enrollment and blocks the clipboard everywhere.","Session controls apply to browser sessions.","App configuration sets app preferences, not data rules."]},
+{d:4,q:"Outlook on enrolled iOS devices should set up the user’s mailbox automatically. What do you use?",
+ o:["An app configuration policy for managed devices","An app protection policy","A compliance policy","A Win32 app"],a:0,
+ e:["Correct. App configuration through the MDM channel sends settings such as account details to the app.","App protection controls data, not account setup.","Compliance evaluates the device.","Win32 is for Windows."]},
+{d:4,q:"You need to deploy Microsoft 365 Apps on the Monthly Enterprise channel to Windows devices. What’s the simplest Intune method?",
+ o:["Add the built-in Microsoft 365 Apps (Windows 10 and later) app and select the channel","Package setup.exe as an LOB app","Use an update ring","Deploy from the Microsoft Store"],a:0,
+ e:["Correct. The built-in app type lets you pick apps, architecture and update channel, or upload an ODT XML.","LOB doesn’t support the Office installer.","Update rings handle Windows updates, not Office installs.","Microsoft 365 Apps isn’t deployed from the Store this way."]},
+{d:4,q:"Corporate Android devices should get approved apps from Google Play. What must you set up first?",
+ o:["Link Intune to Managed Google Play","An Apple Business Manager token","Microsoft Store for Business","An app protection policy"],a:0,
+ e:["Correct. Linking Managed Google Play lets you approve and assign Play Store apps.","ABM is for Apple.","Store for Business is retired and was Windows-only.","App protection doesn’t deliver apps."]},
+{d:4,q:"You bought 200 iPad app licenses in bulk. How do you assign them in Intune?",
+ o:["Sync an Apple Business Manager Apps and Books location token","Upload the IPA as an LOB app","Use Managed Google Play","Install the app manually from the App Store"],a:0,
+ e:["Correct. The location (VPP) token syncs purchased licenses so you can assign them to users or devices.","LOB is for in-house apps, not purchased store licenses.","That’s Android.","Manual installs bypass license management."]},
+{d:4,q:"Users want Microsoft 365 mobile app notifications muted outside working hours. What do you configure?",
+ o:["Quiet Time policies","An app protection PIN","A compliance grace period","Do Not Disturb in a device restriction profile"],a:0,
+ e:["Correct. Quiet Time policies mute notifications in supported Microsoft apps on iOS and Android on a schedule.","A PIN protects access; it doesn’t silence notifications.","Grace periods are for compliance actions.","That’s not the Intune feature for Microsoft app notifications."]},
+
+/* Domain 5 */
+{d:5,q:"A script should detect and fix a common registry problem every day on Windows devices. Which feature?",
+ o:["Remediations","Platform scripts","Custom compliance","A configuration profile"],a:0,
+ e:["Correct. Remediations pair a detection script and a fix script and can run on a schedule.","Platform scripts run once and have no detection-and-fix logic.","Custom compliance reports state; it doesn’t fix it.","Profiles set policy; they can’t run scripts on a schedule."]},
+{d:5,q:"In Remediations, what exit code from the detection script makes the remediation script run?",
+ o:["1","0","3010","1641"],a:0,
+ e:["Correct. Exit 1 means ‘issue found,’ so the remediation script runs.","0 means the device is healthy, so nothing runs.","3010 is an app install code (soft reboot).","1641 is an app install code (hard reboot)."]},
+{d:5,q:"Devices must be marked noncompliant when a line-of-business agent isn’t running. Built-in settings can’t check this. What do you use?",
+ o:["Custom compliance: a PowerShell discovery script plus a JSON rules file","Remediations","A configuration profile","Endpoint Analytics"],a:0,
+ e:["Correct. The script returns JSON, and the rules compare it to expected values.","Remediations can fix the problem but don’t set compliance status.","Profiles don’t evaluate compliance.","Endpoint Analytics scores performance."]},
+{d:5,q:"Which Graph PowerShell command connects with permission to read Intune managed devices?",
+ o:["Connect-MgGraph -Scopes \"DeviceManagementManagedDevices.Read.All\"","Connect-AzureAD","Connect-MgGraph -Scopes \"User.Read\"","Connect-MSGraph"],a:0,
+ e:["Correct. That scope grants read access to managed devices.","The AzureAD module is retired and doesn’t cover Intune.","User.Read only reads the signed-in user’s profile.","That was the old Intune PowerShell module, now replaced by the Graph SDK."]},
+{d:5,q:"Which cmdlet lists Intune managed devices with the Microsoft Graph PowerShell SDK?",
+ o:["Get-MgDeviceManagementManagedDevice","Get-MgDevice","Get-IntuneDevice","Get-AzureADDevice"],a:0,
+ e:["Correct. It calls /deviceManagement/managedDevices.","Get-MgDevice returns Entra ID device objects, not Intune management data.","That cmdlet doesn’t exist.","That’s from the retired AzureAD module."]},
+{d:5,q:"Leadership asks why some laptops take minutes to reach the desktop. Where do you look?",
+ o:["Endpoint Analytics startup performance","The compliance report","The audit log","The Enrollment Status Page"],a:0,
+ e:["Correct. It breaks down boot and sign-in times by device and model.","Compliance doesn’t measure performance.","Audit logs record admin actions.","The ESP only runs during setup."]},
+{d:5,q:"Where in the Intune admin center do you check for a Microsoft service incident affecting Intune?",
+ o:["Tenant administration › Tenant status (service health and message center)","Devices › Monitor","Reports › Device compliance","Endpoint security › Overview"],a:0,
+ e:["Correct. Tenant status shows service health, incidents and message center posts.","Device monitoring shows device-level reports, not service incidents.","Compliance reports are about devices.","The security overview doesn’t show service health."]},
+{d:5,q:"Where are Win32 app install logs on a Windows device?",
+ o:["C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs","C:\\Windows\\Logs\\CBS","C:\\Users\\Public\\Intune","Event Viewer › Security"],a:0,
+ e:["Correct. Check IntuneManagementExtension.log and AppWorkload.log.","CBS logs cover Windows component servicing.","That folder doesn’t exist.","The Security log holds audit events, not app installs."]},
+{d:5,q:"An admin wants to ask plain-language questions about device and policy data inside the Intune admin center. What helps?",
+ o:["Microsoft Security Copilot in Intune","Group Policy analytics","Device query only","An Intune Data Warehouse export"],a:0,
+ e:["Correct. Security Copilot and its Intune agents answer questions, summarize data and make recommendations that admins review.","GP analytics analyzes GPOs.","Device query uses KQL, not plain language.","Exports need separate analysis tools."]},
+{d:5,q:"You want an alert when enrollment failures spike or devices drift out of compliance. What do you set up?",
+ o:["Alert rules and notifications for those conditions","A compliance grace period","A bigger device limit","A security baseline"],a:0,
+ e:["Correct. Alerts notify admins about enrollment failures, compliance drift and configuration conflicts.","Grace periods delay actions; they don’t alert you.","Device limits are unrelated.","Baselines configure settings."]}
+];
+
+/* ---------- Storage (per device, optional) ---------- */
+const STORE_KEY = "md102-progress-v1";
+function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {history:[], missed:{}}; } catch(e){ return {history:[], missed:{}}; } }
+function save(data){ try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e){} }
+let DATA = load();
+
+/* ---------- Helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const app = $("#app");
+const L = ["A","B","C","D"];
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function dname(id){ return DOMAINS[id-1].name; }
+function dcol(id){ return "var(--d"+id+")"; }
+function pct(n,t){ return t ? Math.round(100*n/t) : 0; }
+
+/* Shuffle answer order per attempt, keeping explanations attached */
+function prep(q){
+  const order = shuffle([0,1,2,3]);
+  return {...q, o:order.map(i=>q.o[i]), e:order.map(i=>q.e[i]), a:order.indexOf(q.a), src:Q.indexOf(q)};
+}
+
+/* ---------- Views ---------- */
+let tab = "home";
+let quiz = null;
+
+function setTab(t){
+  tab = t;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab===t ? "page" : "false"));
+  render();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+function render(){
+  if(tab==="home") return renderHome();
+  if(tab==="study") return renderStudy();
+  if(tab==="practice") return quiz ? (quiz.done ? renderResults() : renderQuestion()) : renderSetup();
+  if(tab==="progress") return renderProgress();
+}
+
+function renderHome(){
+  const last = DATA.history[0];
+  const best = DATA.history.filter(h=>h.mode==="Full practice exam").reduce((m,h)=>Math.max(m,pct(h.score,h.total)),0);
+  app.innerHTML = `
+    <h2>Manage and secure Microsoft 365 endpoints by using Intune</h2>
+    <p class="lede">Study each domain, then take practice tests that explain every answer, right or wrong.</p>
+    <div class="stats">
+      <div class="stat"><b>700</b><span>Passing score (of 1000)</span></div>
+      <div class="stat"><b>${Q.length}</b><span>Practice questions</span></div>
+      <div class="stat"><b>${last ? pct(last.score,last.total)+"%" : "—"}</b><span>Last test score</span></div>
+      <div class="stat"><b>${best ? best+"%" : "—"}</b><span>Best full exam</span></div>
+    </div>
+    <div class="card">
+      <h3>Where the points are</h3>
+      <div class="bar" role="img" aria-label="Exam domain weights">${DOMAINS.map(d=>`<span style="flex:${d.mid} 1 0;background:${dcol(d.id)}"></span>`).join("")}</div>
+      <div class="legend">${DOMAINS.map(d=>`<div><span class="dot" style="background:${dcol(d.id)}"></span>${d.id}. ${d.name}<span class="pct">${d.w}</span></div>`).join("")}</div>
+    </div>
+    <button class="btn primary" id="goFull">Take a full practice exam (50 questions)</button>
+    <button class="btn ghost" id="goQuick">Quick 10-question quiz</button>
+    <button class="btn ghost" id="goStudy">Open the study guide</button>
+    <p class="small" style="margin-top:18px">Based on Microsoft’s MD-102 study guide (skills measured as of Oct 27, 2026). Aim for 80% or higher here before you book the exam.</p>`;
+  $("#goFull").onclick = () => { tab="practice"; startQuiz("full"); };
+  $("#goQuick").onclick = () => { tab="practice"; startQuiz("quick"); };
+  $("#goStudy").onclick = () => setTab("study");
+}
+
+function renderStudy(){
+  app.innerHTML = `
+    <h2>Study guide</h2>
+    <p class="lede">Open a domain to see what it covers, what to know, and the trap to watch for.</p>
+    ${DOMAINS.map(d=>{
+      const s = STUDY[d.id];
+      return `<details class="acc">
+        <summary><span class="num">0${d.id}</span><span class="t">${d.name}</span><span class="w">${d.w}</span></summary>
+        <div class="body">
+          ${s.skills.map(([h,items])=>`<div class="sub">${h}</div><ul class="tight">${items.map(i=>`<li>${i}</li>`).join("")}</ul>`).join("")}
+          <div class="sub">What to know</div>
+          <ul class="tight">${s.know.map(k=>`<li>${k}</li>`).join("")}</ul>
+          <div class="trap"><span class="k">EXAM TRAP</span>${s.trap}</div>
+          <button class="btn ghost" style="margin-top:14px" data-drill="${d.id}">Practice this domain</button>
+        </div>
+      </details>`;}).join("")}
+
+    <details class="acc">
+      <summary><span class="num">≈</span><span class="t">Know these comparisons cold</span></summary>
+      <div class="body">
+        <div class="sub">Entra device identity</div>
+        <div class="cmp">
+          <div><b>Registered</b>Personal or BYOD. The user adds a work account and the device stays personally owned.</div>
+          <div><b>Entra joined</b>Corporate, cloud-first. Users sign in with Entra accounts. The Autopilot default.</div>
+          <div><b>Hybrid joined</b>Joined to on-premises AD and registered in Entra. Needs line of sight to a domain controller.</div>
+        </div>
+        <div class="sub">Autopilot</div>
+        <div class="cmp">
+          <div><b>User-driven</b>The user unboxes and signs in. The most common mode.</div>
+          <div><b>Pre-provisioning</b>A technician stages apps first and the user finishes setup. TPM 2.0.</div>
+          <div><b>Self-deploying</b>No user sign-in, for kiosks and shared devices. TPM 2.0, Entra join only.</div>
+          <div><b>Device preparation</b>Newer flow with no hardware-hash import. The device joins a set group during setup. Entra join only.</div>
+        </div>
+        <div class="sub">Android Enterprise</div>
+        <div class="cmp">
+          <div><b>Personally-owned work profile</b>BYOD. IT manages only the work container.</div>
+          <div><b>Corporate-owned work profile</b>A company device that allows personal use (COPE).</div>
+          <div><b>Fully managed</b>A company device for work only, with one user (COBO).</div>
+          <div><b>Dedicated</b>Kiosk or single purpose, with no user tied to it (COSU).</div>
+        </div>
+        <div class="sub">Remote actions</div>
+        <div class="cmp">
+          <div><b>Retire</b>Removes company data, apps and profiles but keeps personal data. The BYOD choice.</div>
+          <div><b>Wipe</b>Factory reset, for lost, stolen or reassigned corporate devices.</div>
+          <div><b>Autopilot Reset</b>Removes user files and apps but keeps the Entra join and enrollment.</div>
+        </div>
+        <div class="sub">Windows updates</div>
+        <div class="cmp">
+          <div><b>Update rings</b>Deferrals, deadlines and restart behavior.</div>
+          <div><b>Feature update policy</b>Keeps devices on a chosen Windows version.</div>
+          <div><b>Quality update policy</b>Expedites a specific security update.</div>
+          <div><b>Autopatch / Hotpatch</b>Automated rollout in waves, and security fixes without a restart.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="num">#</span><span class="t">Numbers to memorize</span></summary>
+      <div class="body"><div class="nums">
+        <div><b>5 / 15</b><span>Default and max devices per user</span></div>
+        <div><b>1,000</b><span>Devices one DEM account can enroll</span></div>
+        <div><b>15 chars</b><span>Max Autopilot device name</span></div>
+        <div><b>30 days</b><span>Default compliance status validity</span></div>
+        <div><b>30 / 365</b><span>Max deferral: quality / feature updates</span></div>
+        <div><b>35 days</b><span>Longest update pause</span></div>
+        <div><b>1 year</b><span>Apple push certificate and ABM token life</span></div>
+        <div><b>~8 hrs</b><span>Typical Windows check-in interval</span></div>
+      </div></div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="num">&gt;_</span><span class="t">Commands and troubleshooting</span></summary>
+      <div class="body">
+        <pre>Install-Module Microsoft.Graph -Scope CurrentUser
+Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All"
+Get-MgDeviceManagementManagedDevice |
+  Select DeviceName, OperatingSystem, ComplianceState</pre>
+        <div class="sub">Where to look</div>
+        <ul class="tight">
+          <li><b>Win32 apps and scripts:</b> <code>C:\\ProgramData\\Microsoft\\IntuneManagementExtension\\Logs</code> (IntuneManagementExtension.log, AppWorkload.log)</li>
+          <li><b>MDM policy events:</b> Event Viewer › Applications and Services › Microsoft › Windows › DeviceManagement-Enterprise-Diagnostics-Provider › Admin</li>
+          <li><b>Diagnostic report:</b> <code>mdmdiagnosticstool.exe -area Autopilot -cab C:\\temp\\ap.cab</code></li>
+          <li><b>Join state:</b> <code>dsregcmd /status</code></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="num">$</span><span class="t">Which license unlocks it?</span></summary>
+      <div class="body"><div class="cmp">
+        <div><b>Entra ID P1</b>Automatic MDM enrollment, Conditional Access, dynamic groups.</div>
+        <div><b>Windows Enterprise E3/E5</b>Remediations, Windows Autopatch, Hotpatch.</div>
+        <div><b>Intune Suite or add-ons</b>EPM, Remote Help, Cloud PKI, Enterprise App Catalog, Advanced Analytics, Tunnel for MAM.</div>
+      </div></div>
+    </details>`;
+  app.querySelectorAll("[data-drill]").forEach(b => b.onclick = () => { tab="practice"; startQuiz("domain", +b.dataset.drill); });
+}
+
+let setupDomain = 1;
+function renderSetup(){
+  const missedCount = Object.keys(DATA.missed).length;
+  app.innerHTML = `
+    <h2>Practice test</h2>
+    <p class="lede">Every question explains the right answer and why the others are wrong. Answer order is shuffled each time.</p>
+    <button class="mode" id="mFull"><b>Full practice exam</b><span>50 questions weighted like the real exam, with a score by domain at the end.</span></button>
+    <button class="mode" id="mQuick"><b>Quick quiz</b><span>10 random questions from every domain.</span></button>
+    <button class="mode" id="mMissed" ${missedCount?"":"disabled"} style="${missedCount?"":"opacity:.55"}"><b>Review missed questions</b><span>${missedCount ? missedCount+" question"+(missedCount>1?"s":"")+" you’ve gotten wrong. Answer one right to clear it." : "Nothing missed yet. Questions you get wrong will collect here."}</span></button>
+    <div class="card" style="margin-top:14px">
+      <h3>Drill one domain</h3>
+      <div class="chips" role="group" aria-label="Choose a domain">${DOMAINS.map(d=>`<button class="chip" data-d="${d.id}" aria-pressed="${d.id===setupDomain}">${d.id}. ${d.short}</button>`).join("")}</div>
+      <button class="btn primary" id="mDomain">Start ${Q.filter(q=>q.d===setupDomain).length} questions on ${esc(dname(setupDomain))}</button>
+    </div>`;
+  $("#mFull").onclick = () => startQuiz("full");
+  $("#mQuick").onclick = () => startQuiz("quick");
+  if(missedCount) $("#mMissed").onclick = () => startQuiz("missed");
+  app.querySelectorAll(".chip").forEach(c => c.onclick = () => { setupDomain = +c.dataset.d; renderSetup(); });
+  $("#mDomain").onclick = () => startQuiz("domain", setupDomain);
+}
+
+function startQuiz(mode, dom){
+  let pool, label;
+  if(mode==="full"){
+    pool = [];
+    for(const d of DOMAINS){ pool = pool.concat(shuffle(Q.filter(q=>q.d===d.id)).slice(0, FULL_MIX[d.id])); }
+    pool = shuffle(pool); label = "Full practice exam";
+  } else if(mode==="quick"){
+    pool = shuffle(Q).slice(0,10); label = "Quick quiz";
+  } else if(mode==="missed"){
+    pool = shuffle(Object.keys(DATA.missed).map(i=>Q[+i]).filter(Boolean)); label = "Missed questions";
+  } else {
+    pool = shuffle(Q.filter(q=>q.d===dom)); label = "Domain "+dom+": "+DOMAINS[dom-1].short;
+  }
+  quiz = {mode:label, qs:pool.map(prep), i:0, picks:[], flags:[], start:Date.now(), done:false};
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab==="practice" ? "page" : "false"));
+  render(); window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  const q = quiz.qs[quiz.i];
+  const pick = quiz.picks[quiz.i];
+  const answered = pick !== undefined;
+  const n = quiz.qs.length;
+  const right = answered && pick===q.a;
+  let verdict = "";
+  if(answered){
+    verdict = `<div class="verdict ${right?"ok":"no"}" role="status">
+      <h3>${right ? "Correct" : "Not quite"}</h3>
+      ${right ? `<p>${esc(q.e[q.a])}</p>`
+              : `<p><b>You chose ${L[pick]}:</b> ${esc(q.e[pick])}</p><p><b>The answer is ${L[q.a]}:</b> ${esc(q.e[q.a])}</p>`}
+      <details class="why"><summary>Why each option is right or wrong</summary>
+        <ul>${q.o.map((o,i)=>`<li><b>${L[i]}. ${i===q.a?"✓ ":""}</b>${esc(q.e[i])}</li>`).join("")}</ul>
+      </details>
+    </div>`;
+  }
+  app.innerHTML = `
+    <div class="qhead"><span class="grow">${esc(quiz.mode)} · ${quiz.i+1} of ${n}</span>
+      <button class="flag" id="flag" aria-pressed="${!!quiz.flags[quiz.i]}">${quiz.flags[quiz.i]?"Flagged":"Flag for review"}</button></div>
+    <div class="prog"><i style="width:${pct(quiz.i+(answered?1:0),n)}%"></i></div>
+    <span class="dtag">DOMAIN ${q.d} · ${esc(DOMAINS[q.d-1].short.toUpperCase())}</span>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,i)=>{
+      let cls = "";
+      if(answered){ cls = i===q.a ? "right" : (i===pick ? "wrong" : "dim"); }
+      return `<button class="opt ${cls}" data-i="${i}" ${answered?"disabled":""}><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`;
+    }).join("")}</div>
+    ${verdict}
+    <div class="navrow">
+      <button class="btn ghost" id="prev" ${quiz.i===0?"disabled style='opacity:.5'":""}>Back</button>
+      ${answered ? `<button class="btn primary" id="next">${quiz.i===n-1 ? "See results" : "Next question"}</button>` : `<button class="btn ghost" id="quit">End test</button>`}
+    </div>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
+  $("#flag").onclick = () => { quiz.flags[quiz.i] = !quiz.flags[quiz.i]; renderQuestion(); };
+  if(quiz.i>0) $("#prev").onclick = () => { quiz.i--; renderQuestion(); window.scrollTo(0,0); };
+  if(answered) $("#next").onclick = () => { if(quiz.i===n-1) finish(); else { quiz.i++; renderQuestion(); window.scrollTo(0,0); } };
+  else $("#quit").onclick = () => { if(confirm("End this test now? Unanswered questions won’t count.")) finish(); };
+  if(answered){ const v = app.querySelector(".verdict"); if(v) v.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+}
+
+function answer(i){
+  const q = quiz.qs[quiz.i];
+  if(quiz.picks[quiz.i] !== undefined) return;
+  quiz.picks[quiz.i] = i;
+  if(i===q.a) delete DATA.missed[q.src]; else DATA.missed[q.src] = 1;
+  save(DATA);
+  renderQuestion();
+}
+
+function finish(){
+  const answeredIdx = quiz.qs.map((q,i)=>i).filter(i=>quiz.picks[i]!==undefined);
+  const score = answeredIdx.filter(i=>quiz.picks[i]===quiz.qs[i].a).length;
+  const by = {};
+  answeredIdx.forEach(i=>{ const d=quiz.qs[i].d; by[d]=by[d]||[0,0]; by[d][1]++; if(quiz.picks[i]===quiz.qs[i].a) by[d][0]++; });
+  quiz.done = true; quiz.score = score; quiz.total = answeredIdx.length; quiz.by = by;
+  quiz.mins = Math.max(1, Math.round((Date.now()-quiz.start)/60000));
+  if(quiz.total){
+    DATA.history.unshift({date:new Date().toISOString(), mode:quiz.mode, score, total:quiz.total, by});
+    DATA.history = DATA.history.slice(0,30);
+    save(DATA);
+  }
+  renderResults(); window.scrollTo(0,0);
+}
+
+function renderResults(){
+  const p = pct(quiz.score, quiz.total);
+  const msg = !quiz.total ? "No questions answered." : p>=80 ? "Ready range. Keep it here across a few full exams." : p>=70 ? "Close. Review the domains below that sit under 80%." : "Keep studying. Start with your lowest domain.";
+  const reviewIdx = quiz.qs.map((q,i)=>i).filter(i=>quiz.picks[i]!==undefined && (quiz.picks[i]!==quiz.qs[i].a || quiz.flags[i]));
+  app.innerHTML = `
+    <div class="card score">
+      <div class="small">${esc(quiz.mode)} · ${quiz.mins} min</div>
+      <div class="big">${p}%</div>
+      <div>${quiz.score} of ${quiz.total} correct</div>
+      <div class="pass">${msg}</div>
+    </div>
+    <div class="card">
+      <h3>By domain</h3>
+      ${DOMAINS.filter(d=>quiz.by[d.id]).map(d=>{ const [c,t]=quiz.by[d.id]; const v=pct(c,t);
+        return `<div class="drow"><span class="n">${d.id}. ${d.short}</span><span class="meter"><i style="width:${v}%;background:${v>=80?"var(--ok)":v>=70?"var(--blue2)":"var(--bad)"}"></i></span><span class="v">${c}/${t}</span></div>`;}).join("")}
+    </div>
+    <div class="card">
+      <h3>Review: missed and flagged (${reviewIdx.length})</h3>
+      ${reviewIdx.length ? reviewIdx.map(i=>{ const q=quiz.qs[i]; const ok=quiz.picks[i]===q.a;
+        return `<div class="rev"><p style="margin:0 0 6px"><span class="mark" style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✓":"✗"}</span>${esc(q.q)}</p>
+          ${ok?"":`<p class="small" style="margin:0 0 4px">Your answer: ${esc(q.o[quiz.picks[i]])}</p>`}
+          <p style="margin:0;font-size:15px"><b>Answer: ${esc(q.o[q.a])}.</b> ${esc(q.e[q.a])}</p></div>`;}).join("") : `<p class="empty">Nothing to review. Nice work.</p>`}
+    </div>
+    <button class="btn primary" id="again">Take another test</button>
+    <button class="btn ghost" id="toStudy">Back to the study guide</button>`;
+  $("#again").onclick = () => { quiz=null; renderSetup(); window.scrollTo(0,0); };
+  $("#toStudy").onclick = () => { quiz=null; setTab("study"); };
+}
+
+function renderProgress(){
+  const h = DATA.history;
+  const totals = {};
+  h.forEach(r => Object.entries(r.by||{}).forEach(([d,[c,t]]) => { totals[d]=totals[d]||[0,0]; totals[d][0]+=c; totals[d][1]+=t; }));
+  app.innerHTML = `
+    <h2>Your progress</h2>
+    <p class="lede">Saved on this device only.</p>
+    <div class="card">
+      <h3>Accuracy by domain (all tests)</h3>
+      ${Object.keys(totals).length ? DOMAINS.filter(d=>totals[d.id]).map(d=>{ const [c,t]=totals[d.id]; const v=pct(c,t);
+        return `<div class="drow"><span class="n">${d.id}. ${d.short}</span><span class="meter"><i style="width:${v}%;background:${v>=80?"var(--ok)":v>=70?"var(--blue2)":"var(--bad)"}"></i></span><span class="v">${v}%</span></div>`;}).join("") : `<p class="empty">Take a test to see this.</p>`}
+    </div>
+    <div class="card">
+      <h3>Recent tests</h3>
+      ${h.length ? h.slice(0,15).map(r=>`<div class="hist"><span>${esc(r.mode)}<br><span class="small">${new Date(r.date).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span></span><b>${pct(r.score,r.total)}% <span class="small">(${r.score}/${r.total})</span></b></div>`).join("") : `<p class="empty">No tests yet.</p>`}
+    </div>
+    <button class="btn ghost" id="reset">Reset progress</button>`;
+  $("#reset").onclick = () => { if(confirm("Clear all saved scores and missed questions on this device?")){ DATA={history:[],missed:{}}; save(DATA); renderProgress(); } };
+}
+
+setTab("home");
+
+if("serviceWorker" in navigator){ window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{})); }
+</script>
+</body>
+</html>
